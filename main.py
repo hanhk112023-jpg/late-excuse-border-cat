@@ -17,6 +17,7 @@ LIMIT = 200  # the excuse itself runs 142 characters
 
 
 def send():
+    assert len(EXCUSE) <= LIMIT, "excuse must fit one line"
     line = " ".join(EXCUSE.split())[:LIMIT].rstrip()
     target = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     try:
